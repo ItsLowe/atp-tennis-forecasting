@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Merge annual set scores into modelling data and calculate the total-games workload proxy.
 # Source: 03_AddScoreData.R

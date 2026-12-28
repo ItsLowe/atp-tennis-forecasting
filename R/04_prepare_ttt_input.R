@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Set the final bookmaker benchmark and create chronological match and player identifiers.
 # Source: 04_PrepareTTTInput.R

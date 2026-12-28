@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Rerun the primary short-term NN validation grid and rolling test fits at maxit 1000.
 # Source: 13_PrimaryNNFinalRerun.R

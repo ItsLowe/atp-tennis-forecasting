@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Merge the base and short-term feature branches by match_id.
 # Source: 08_MergeCovariates.R

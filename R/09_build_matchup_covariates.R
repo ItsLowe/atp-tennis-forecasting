@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Add pre-match identity labels, head-to-head and common-opponent features.
 # Source: 09_BuildMatchupCovariates.R

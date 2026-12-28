@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Evaluate final disagreement subsets and training-defined TTT uncertainty quartiles without fitting models.
 # Source: 14_FinalDiagnostics.R

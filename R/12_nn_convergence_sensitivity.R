@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Compare maxit 300 and 1000 at sampled test dates using the already selected family configurations.
 # Source: 12_NNConvergenceSensitivity.R

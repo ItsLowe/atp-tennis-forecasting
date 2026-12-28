@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Build pre-match ranking, form, surface, experience, rest and workload covariates.
 # Source: 06_BuildCovariates.R

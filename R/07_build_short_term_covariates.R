@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Build previous-match and seven-day rest and workload covariates.
 # Source: 07_BuildShortTermCovariates.R

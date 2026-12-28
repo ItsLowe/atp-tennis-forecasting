@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Import annual workbooks, clean completed matches and normalize bookmaker probabilities.
 # Source: 01_DataProcessing.R

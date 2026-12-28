@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Fix Player A/B orientation, assign chronological splits and evaluate preliminary bookmaker probabilities.
 # Source: 02_PrepareBookmakerData.R

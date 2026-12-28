@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Compare four NN feature families at maxit 300 and generate daily rolling-origin test predictions.
 # Source: 11_NeuralNetworkModels.R

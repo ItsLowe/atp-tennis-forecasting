@@ -1,4 +1,4 @@
-# Phase 1 repository preparation; analysis NOT RUN.
+# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Generate annual-refit TTT forecasts with same-date predictions before daily updates.
 # Source: 05_TTTBaseline.R

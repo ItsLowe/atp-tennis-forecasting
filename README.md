@@ -96,7 +96,7 @@ Each image is a **redraw of dissertation-reported aggregates**, generated with P
 
 ## Reproducibility
 
-Scripts **01-14 are unchanged from Phase 1**. Run order: 01-04 preparation; 05 TTT; 06-09 covariates; 10 logistic models; 11-13 NN comparisons, convergence sensitivity and final primary rerun; 14 diagnostics. Use fresh R processes from the repository root. Fitting can require substantial computation; checkpoints need provenance checks.
+The analysis code in scripts **01-14 is unchanged from Phase 1**. Run order: 01-04 preparation; 05 TTT; 06-09 covariates; 10 logistic models; 11-13 NN comparisons, convergence sensitivity and final primary rerun; 14 diagnostics. Use fresh R processes from the repository root. Fitting can require substantial computation; checkpoints need provenance checks.
 
 The dissertation reports R 4.5.2, `readxl` 1.4.5, `TrueSkillThroughTime` 1.0.0 and `nnet` 7.3-20. The code also requires `hash`; its original version is unknown. See [environment](reproducibility/environment.md), [dependencies](reproducibility/dependencies.md), [source map](reproducibility/source_map.md) and [Phase 1 edits](reproducibility/code_edits.md).
 
