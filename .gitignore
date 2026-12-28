@@ -46,7 +46,7 @@ Thumbs.db
 *.log
 *~
 
-# Phase 2: individually reviewed dissertation-reported aggregates only.
+# Dissertation-reported aggregates only.
 !/outputs/selected_results/reported_aggregates/
 /outputs/selected_results/reported_aggregates/*
 !/outputs/selected_results/reported_aggregates/figure_4_1_gap_reduction_reported.csv

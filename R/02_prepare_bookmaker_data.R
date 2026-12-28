@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Fix Player A/B orientation, assign chronological splits and evaluate preliminary bookmaker probabilities.
 # Source: 02_PrepareBookmakerData.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 02.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 02 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 
 rm(list = ls())
 

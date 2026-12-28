@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Generate annual-refit TTT forecasts with same-date predictions before daily updates.
 # Source: 05_TTTBaseline.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 05.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 05 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 rm(list = ls())
 
 

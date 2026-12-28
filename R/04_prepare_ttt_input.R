@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Set the final bookmaker benchmark and create chronological match and player identifiers.
 # Source: 04_PrepareTTTInput.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 04.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 04 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 rm(list = ls())
 
 input_file <- "data/processed/atp_odds_modelling_ready_with_scores.csv"

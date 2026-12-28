@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Add pre-match identity labels, head-to-head and common-opponent features.
 # Source: 09_BuildMatchupCovariates.R
@@ -7,7 +6,7 @@
 # Inputs: see reproducibility/dependencies.md, stage 09.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 09 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
+# Note: the fallback score path was updated to match the output of stage 05.
 rm(list = ls())
 
 input_file <- "data/processed/atp_covariates_with_shortterm_2010_2025.csv"

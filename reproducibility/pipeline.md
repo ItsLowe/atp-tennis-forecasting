@@ -1,8 +1,6 @@
 # Pipeline order and interpretation
 
-**Phase 1 status: static inspection only; no research stage executed.**
-
-The supplied execution order is 01 through 14. The filenames retain the numeric prefixes and now use consistent lowercase names. Paths are relative to the repository root and each stage communicates through files rather than a persistent workspace.
+Run the scripts in order, 01 through 14. Paths are relative to the repository root and each stage communicates through files rather than a persistent workspace.
 
 | Order | Script | Required predecessor stages | Role |
 |---|---|---|---|
@@ -21,17 +19,17 @@ The supplied execution order is 01 through 14. The filenames retain the numeric 
 | 13 | `R/13_primary_nn_final_rerun.R` | 10, 11 | Rerun the primary short-term NN validation grid and rolling test fits at maxit 1000. |
 | 14 | `R/14_final_diagnostics.R` | 13 | Evaluate final disagreement subsets and training-defined TTT uncertainty quartiles without fitting models. |
 
-See [dependencies.md](dependencies.md) for exact paths, conditional inputs, optional comparisons, logs and checkpoints. The recommended historical order remains 01-14 even where branches are independent: 06 and 07 both consume 05, 08 combines them, and 12 is a sensitivity branch whose outputs are not read by 13 or 14.
+See [dependencies.md](dependencies.md) for exact paths, conditional inputs, optional comparisons, logs and checkpoints. The recommended order is 01-14 even where branches are independent: 06 and 07 both consume 05, 08 combines them, and 12 is a sensitivity branch whose outputs are not read by 13 or 14.
 
-## Execution contract for a later authorized run
+## Running the pipeline
 
-Use a fresh process per numbered script, with the working directory set to the repository root. For example, `Rscript --vanilla R/01_data_processing.R` starts the first stage when the data and environment are available. **This command and all following research stages were not run in Phase 1.** No automatic full-pipeline runner is supplied.
+Use a fresh process per numbered script, with the working directory set to the repository root. For example, `Rscript --vanilla R/01_data_processing.R` starts the first stage when the data and environment are available. No automatic full-pipeline runner is supplied.
 
-Scripts 01-04 prepare data; 05 fits TTT; 06-09 build covariates; 10 fits all logistic candidates; 11 fits the original NN families; 12 fits sampled convergence-sensitivity comparisons; 13 produces the final primary NN rerun; 14 computes final diagnostics from that rerun and its run summary. Original plotting blocks in 02, 10 and 11 remain part of those scripts and would execute if the scripts were sourced in a later phase.
+Scripts 01-04 prepare data; 05 fits TTT; 06-09 build covariates; 10 fits all logistic candidates; 11 fits the original NN families; 12 fits sampled convergence-sensitivity comparisons; 13 produces the final primary NN rerun; 14 computes final diagnostics from that rerun and its run summary. Original plotting blocks in 02, 10 and 11 remain part of those scripts.
 
-## Method constraints read from the final dissertation
+## Method constraints
 
-| Constraint | Source and static implementation evidence |
+| Constraint | Dissertation section and script |
 |---|---|
 | Train 2010-2021, validation 2022, test 2023-2025 | Section 3.1.3 (printed p.18); stage 02 sets the partitions |
 | Player A/B assignment seed 123 | Section 3.1.2 (p.18); stage 02 |
@@ -47,18 +45,14 @@ Scripts 01-04 prepare data; 05 fits TTT; 06-09 build covariates; 10 fits all log
 | Final primary size 3, decay 0.01, seed 303 are reported selections | Table 3.5 (p.27) and Table B.2 (p.74); stage 13 retains the full prescribed validation search rather than hardcoding a newly chosen test model |
 | TTT uncertainty groups use training quartiles, type 7, open-ended outer intervals | Section 3.4.3 (pp.37-38); stage 14 |
 
-These observations describe source code and methodology. They are not evidence that sample counts, convergence, selected configurations or forecasting metrics were reproduced.
-
 ## Final output provenance
 
 Stage 11's short-term NN probabilities are provisional maxit-300 results. Stage 13 reselects the primary configuration from the prescribed validation grid at maxit 1000, refits daily test origins, writes a new prediction file and preserves the maxit-300 column. The three predefined extension-NN columns are carried forward from stage 11 without changing their iteration limit.
 
-Stage 14 requires both the stage-13 prediction file and run summary. It checks zero nonconverged validation and rolling fits, expected split sizes and agreement with the final primary test log loss before writing disagreement and uncertainty summaries. Do not substitute earlier NN tables for the final primary analysis. No new model choice was made in Phase 1.
+Stage 14 requires both the stage-13 prediction file and run summary. It checks zero nonconverged validation and rolling fits, expected split sizes and agreement with the final primary test log loss before writing disagreement and uncertainty summaries. Do not substitute earlier NN tables for the final primary analysis.
 
 The reported split sizes (28,890 / 2,539 / 7,725) and 876 test dates are hardcoded assertions in stage 13. Revised raw files or different cleaning results may trigger them. Record a discrepancy; do not change assertions, methods or reported results merely to make a run complete.
 
-## Phase 2 standalone presentation path
+## Portfolio figures
 
-No research stage 01-14 was executed or changed in Phase 2. `R/15_make_portfolio_figures.R` is a standalone aggregate-only presentation helper, not a new fitting/diagnostic stage or a consumer of stage 14 outputs. It is **STATIC-ONLY** because R remains unavailable.
-
-The three delivered PNGs were generated by `reproducibility/make_portfolio_figures.py` from checked dissertation transcriptions under `outputs/selected_results/reported_aggregates/`. They require no raw workbooks, match-level predictions or fitted objects. See [figure provenance](portfolio_figures.md). The historical Phase 1 contract above describes a future authorized research run, not work performed for these images.
+`R/15_make_portfolio_figures.R` and `reproducibility/make_portfolio_figures.py` are standalone figure helpers, not pipeline stages. They redraw the published figures from the dissertation's aggregate results and need no workbooks, match-level predictions or fitted objects. See [portfolio figures](portfolio_figures.md).

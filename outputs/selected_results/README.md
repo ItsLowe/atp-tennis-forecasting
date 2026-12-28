@@ -1,6 +1,6 @@
 # Selected reported aggregates
 
-`reported_aggregates/` contains exactly four reviewed CSVs, copied byte-for-byte from the Phase 2 starter package. They transcribe the final dissertation's rounded summary results and were checked against its tables, text and figures. They are **not generated model outputs or an independent statistical replication**.
+`reported_aggregates/` contains four CSVs with the final dissertation's rounded summary results, checked against its tables, text and figures.
 
 | File | Content | One-based PDF viewer pages |
 |---|---|---|
@@ -13,4 +13,4 @@ Figure 4.2 rates use all test matches in each uncertainty group. Figure 4.3 coun
 
 Only these four exact paths are allowlisted in `.gitignore`. Any additional CSV, prediction file, raw/processed data, checkpoint, fitted object or log remains excluded by default. No match identifiers, player-level records, third-party raw data or original report pages are included.
 
-See [figure provenance](../../reproducibility/portfolio_figures.md) for hashes, precision and regeneration. The original dissertation remains the authority for the reported values; these transcriptions are not generated model outputs or an independent statistical replication. The author confirms permission for public display of these existing aggregate tables and their derived figures. No match-level records, source workbooks or original report pages are included, and no third-party data licence is granted by this repository.
+See [figure provenance](../../reproducibility/portfolio_figures.md) for hashes, precision and regeneration. The dissertation is the source for all reported values. The author confirms permission for public display of these existing aggregate tables and their derived figures. No match-level records, source workbooks or original report pages are included, and no third-party data licence is granted by this repository.

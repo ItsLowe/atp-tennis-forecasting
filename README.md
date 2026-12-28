@@ -96,9 +96,9 @@ Each image is a **redraw of dissertation-reported aggregates**, generated with P
 
 ## Reproducibility
 
-The analysis code in scripts **01-14 is unchanged from Phase 1**. Run order: 01-04 preparation; 05 TTT; 06-09 covariates; 10 logistic models; 11-13 NN comparisons, convergence sensitivity and final primary rerun; 14 diagnostics. Use fresh R processes from the repository root. Fitting can require substantial computation; checkpoints need provenance checks.
+Scripts **01-14** are the dissertation analysis code, renamed and given header comments. One fallback input path in script 09 was updated to match the file written by script 05; it is read only if the total-games column is missing, which the standard run order prevents. Run order: 01-04 preparation; 05 TTT; 06-09 covariates; 10 logistic models; 11-13 NN comparisons, convergence sensitivity and final primary rerun; 14 diagnostics. Use fresh R processes from the repository root. Fitting can require substantial computation; checkpoints need provenance checks.
 
-The dissertation reports R 4.5.2, `readxl` 1.4.5, `TrueSkillThroughTime` 1.0.0 and `nnet` 7.3-20. The code also requires `hash`; its original version is unknown. See [environment](reproducibility/environment.md), [dependencies](reproducibility/dependencies.md), [source map](reproducibility/source_map.md) and [Phase 1 edits](reproducibility/code_edits.md).
+The dissertation reports R 4.5.2, `readxl` 1.4.5, `TrueSkillThroughTime` 1.0.0 and `nnet` 7.3-20. The code also requires `hash`; its original version is unknown. See [environment](reproducibility/environment.md) and [dependencies](reproducibility/dependencies.md).
 
 To redraw only the reviewed aggregates, from the repository root:
 
@@ -106,7 +106,7 @@ To redraw only the reviewed aggregates, from the repository root:
 python3 reproducibility/make_portfolio_figures.py
 ```
 
-This is the executed presentation path. The base R alternative, **supplied but untested**, is `Rscript --vanilla R/15_make_portfolio_figures.R`. Script 15 is a standalone presentation helper, not a research pipeline stage. Either helper writes the same three PNG paths. [Figure provenance](reproducibility/portfolio_figures.md) documents inputs, tools and precision limits.
+This script produced the figures above. The base R alternative, **supplied but untested**, is `Rscript --vanilla R/15_make_portfolio_figures.R`. Script 15 is a standalone presentation helper, not a research pipeline stage. Either helper writes the same three PNG paths. [Figure provenance](reproducibility/portfolio_figures.md) documents inputs, tools and precision limits.
 
 ## Attribution and reuse
 

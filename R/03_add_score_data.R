@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Merge annual set scores into modelling data and calculate the total-games workload proxy.
 # Source: 03_AddScoreData.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 03.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 03 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 
 rm(list = ls())
 

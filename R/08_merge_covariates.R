@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Merge the base and short-term feature branches by match_id.
 # Source: 08_MergeCovariates.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 08.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 08 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 
 rm(list = ls())
 

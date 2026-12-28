@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Evaluate final disagreement subsets and training-defined TTT uncertainty quartiles without fitting models.
 # Source: 14_FinalDiagnostics.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 14.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 14 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 rm(list = ls())
 
 input_file <-

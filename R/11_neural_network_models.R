@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Compare four NN feature families at maxit 300 and generate daily rolling-origin test predictions.
 # Source: 11_NeuralNetworkModels.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 11.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 11 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 
 rm(list = ls())
 

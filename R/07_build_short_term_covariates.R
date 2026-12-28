@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Build previous-match and seven-day rest and workload covariates.
 # Source: 07_BuildShortTermCovariates.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 07.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 07 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 
 rm(list = ls())
 

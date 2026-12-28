@@ -1,4 +1,3 @@
-# Phase 1 repository preparation.
 # Author: Zhiheng Huang
 # Purpose: Import annual workbooks, clean completed matches and normalize bookmaker probabilities.
 # Source: 01_DataProcessing.R
@@ -7,7 +6,6 @@
 # Inputs: see reproducibility/dependencies.md, stage 01.
 # Outputs: see reproducibility/dependencies.md; generated data stay private.
 # Order: 01 of 14; see reproducibility/pipeline.md.
-# Phase 1 edits: see reproducibility/code_edits.md and code_edits.patch.
 
 if (!requireNamespace("readxl", quietly = TRUE)) {
   stop("Package 'readxl' is required. Install it with install.packages('readxl')")

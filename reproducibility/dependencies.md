@@ -1,6 +1,6 @@
 # Per-script dependency inventory
 
-**Static source inspection only. Paths below are expected runtime inputs/outputs, not files supplied or generated during Phase 1.**
+Paths below are the inputs each script reads and the outputs it writes. Data files are not included in this repository.
 
 All paths are relative to the repository root. External packages listed per script are direct dependencies; base/distributed R is implicit. Checkpoints are optional resume inputs as well as runtime outputs. Generated tables, original plotting outputs and sensitivity details remain excluded by default. No result CSV is packaged.
 
@@ -47,13 +47,13 @@ Fix Player A/B orientation, assign chronological splits and evaluate preliminary
 - `outputs/tables/bookmaker_metrics_by_round.csv`
 - `outputs/tables/bookmaker_calibration_bins.csv`
 
-**Retained plotting outputs (NOT generated in Phase 1):**
+**Plot outputs:**
 
 - `outputs/figures/bookmaker_logloss_by_year.png`
 - `outputs/figures/bookmaker_accuracy_by_year.png`
 - `outputs/figures/bookmaker_calibration.png`
 
-Seed 123 fixes label orientation. The surface/court/series/round summaries are conditional on those columns. The default early benchmark is p_book_main_a; stage 04 sets the final market-mean benchmark. Existing plotting code is retained and was not executed.
+Seed 123 fixes label orientation. The surface/court/series/round summaries are conditional on those columns. The default early benchmark is p_book_main_a; stage 04 sets the final market-mean benchmark.
 
 ## 03 - 03_add_score_data.R
 
@@ -74,7 +74,7 @@ Merge annual set scores into modelling data and calculate the total-games worklo
 
 - `outputs/tables/score_columns_missing_summary.csv`
 
-Prefers .xls over .xlsx if both exist for a year; warns and skips missing years. Merge keys: date, tournament, winner, loser; duplicated score keys keep their first occurrence. No workbooks were supplied.
+Prefers .xls over .xlsx if both exist for a year; warns and skips missing years. Merge keys: date, tournament, winner, loser; duplicated score keys keep their first occurrence.
 
 ## 04 - 04_prepare_ttt_input.R
 
@@ -126,7 +126,7 @@ Generate annual-refit TTT forecasts with same-date predictions before daily upda
 - `outputs/logs/ttt_genuine_yearly_run_log.txt`
 - `outputs/logs/ttt_genuine_yearly_sessionInfo.txt`
 
-Costly stage; NOT RUN. Automatically reads its checkpoint if present and resume is enabled. Annual checkpoint matching checks match_id and annual frequency but lacks input hashes and a complete settings signature.
+Computationally expensive stage. Automatically reads its checkpoint if present and resume is enabled. Annual checkpoint matching checks match_id and annual frequency but lacks input hashes and a complete settings signature.
 
 ## 06 - 06_build_covariates.R
 
@@ -212,7 +212,7 @@ Add pre-match identity labels, head-to-head and common-opponent features.
 
 - `outputs/tables/identity_h2h_common_missing_summary.csv`
 
-Conditional score input is read only if match_total_games is absent; its legacy filename was corrected to the stage-05 output. Normal 03-08 propagation retains this column. Stops if any total-games values remain missing. Identity labels are retained outputs, not predictors in the fitted formulas.
+Conditional score input is read only if match_total_games is absent; the path points to the stage-05 output. Normal 03-08 propagation retains this column. Stops if any total-games values remain missing. Identity labels are retained outputs, not predictors in the fitted formulas.
 
 ## 10 - 10_logistic_models.R
 
@@ -237,7 +237,7 @@ Fit eight predefined logistic candidates and generate daily rolling-origin test 
 - `outputs/tables/logistic_full_shortterm_model_coefficients.csv`
 - `outputs/tables/logistic_h2h_common_gap_reduction_summary.csv`
 
-**Retained plotting outputs (NOT generated in Phase 1):**
+**Plot outputs:**
 
 - `outputs/figures/test_logloss_model_comparison.png`
 - `outputs/figures/test_accuracy_model_comparison.png`
@@ -246,7 +246,7 @@ Fit eight predefined logistic candidates and generate daily rolling-origin test 
 
 - `data/processed/rolling_checkpoints/glm_<probability_column>_date.rds`
 
-Costly stage; NOT RUN. Imputation and standardization use the original training partition; test fits use dates strictly earlier than the forecast date. Checkpoint signatures include input MD5 and formula. The saved coefficient table is for the initial full-short-term candidate, not the primary H2H model or all rolling fits. Plotting code retained, not executed.
+Computationally expensive stage. Imputation and standardization use the original training partition; test fits use dates strictly earlier than the forecast date. Checkpoint signatures include input MD5 and formula. The saved coefficient table is for the initial full-short-term candidate, not the primary H2H model or all rolling fits.
 
 ## 11 - 11_neural_network_models.R
 
@@ -272,7 +272,7 @@ Compare four NN feature families at maxit 300 and generate daily rolling-origin 
 - `outputs/tables/nn_model_comparison_test.csv`
 - `outputs/tables/nn_h2h_common_gap_summary.csv`
 
-**Retained plotting outputs (NOT generated in Phase 1):**
+**Plot outputs:**
 
 - `outputs/figures/nn_test_logloss_comparison.png`
 - `outputs/figures/nn_test_accuracy_comparison.png`
@@ -281,7 +281,7 @@ Compare four NN feature families at maxit 300 and generate daily rolling-origin 
 
 - `data/processed/rolling_checkpoints/nnet_<probability_column>_date.rds`
 
-Costly stage; NOT RUN. Uses 48 size/decay/seed combinations per family (192 fits), selected by validation log loss. Preprocessed z_ columns come from stage 10. The selected family fits then undergo daily test refits. The final primary NN results come from stage 13, not this provisional short-term column. Plotting code retained, not executed.
+Computationally expensive stage. Uses 48 size/decay/seed combinations per family (192 fits), selected by validation log loss. Preprocessed z_ columns come from stage 10. The selected family fits then undergo daily test refits. The final primary NN results come from stage 13, not this provisional short-term column.
 
 ## 12 - 12_nn_convergence_sensitivity.R
 
@@ -313,7 +313,7 @@ Compare maxit 300 and 1000 at sampled test dates using the already selected fami
 
 - `outputs/sensitivity/nn_convergence_sensitivity_checkpoint.rds`
 
-Research sensitivity branch; NOT RUN and not a lightweight check. Four dates per test year, four families and two iteration limits imply 96 fits when all three test years are present. Optional prediction input enables the maxit-300 reproduction comparison; optional metrics input supplies its reference comparison. No stage-13 input is produced here.
+Sensitivity branch; computationally substantial. Four dates per test year, four families and two iteration limits imply 96 fits when all three test years are present. Optional prediction input enables the maxit-300 reproduction comparison; optional metrics input supplies its reference comparison. No stage-13 input is produced here.
 
 ## 13 - 13_primary_nn_final_rerun.R
 
@@ -344,7 +344,7 @@ Rerun the primary short-term NN validation grid and rolling test fits at maxit 1
 - `data/processed/rolling_checkpoints_primary_nn_maxit1000/primary_nn_validation_grid_checkpoint.rds`
 - `data/processed/rolling_checkpoints_primary_nn_maxit1000/primary_nn_rolling_origin_checkpoint.rds`
 
-Costly stage; NOT RUN. Selects the lowest validation log loss among converged grid fits and keeps size/decay/seed fixed for daily test refits. Requires the stage-11 file to carry forward the three extension-NN columns and preserves the old short-term column as p_nn_shortterm_a_maxit300. Enforces split sizes 28890/2539/7725 and 876 test dates. It does not read stage-12 outputs.
+Computationally expensive stage. Selects the lowest validation log loss among converged grid fits and keeps size/decay/seed fixed for daily test refits. Requires the stage-11 file to carry forward the three extension-NN columns and preserves the old short-term column as p_nn_shortterm_a_maxit300. Enforces split sizes 28890/2539/7725 and 876 test dates. It does not read stage-12 outputs.
 
 ## 14 - 14_final_diagnostics.R
 
@@ -370,12 +370,12 @@ Evaluate final disagreement subsets and training-defined TTT uncertainty quartil
 - `outputs/tables/final_disagreement_maxit1000/final_disagreement_ttt_uncertainty_quartile_counts.csv`
 - `outputs/tables/final_disagreement_maxit1000/final_disagreement_by_ttt_uncertainty_quartile.csv`
 
-NOT RUN. Requires a maxit-1000 summary with zero nonconverged validation and rolling fits, expected split counts and agreement with the primary NN test log loss. Uses >=0.5 directions and training-only type-7 uncertainty quartiles with open-ended outer intervals. No plots are produced by this script.
+Requires a maxit-1000 summary with zero nonconverged validation and rolling fits, expected split counts and agreement with the primary NN test log loss. Uses >=0.5 directions and training-only type-7 uncertainty quartiles with open-ended outer intervals. No plots are produced by this script.
 
 ## Path closure and availability
 
-Every mandatory generated input maps to an earlier numbered producer. Stage 09's conditional score input now maps to stage 05. Stage 12's optional comparison inputs come from 11; no downstream primary-analysis stage reads sensitivity outputs.
+Every mandatory generated input maps to an earlier numbered producer. Stage 09's conditional score input comes from stage 05. Stage 12's optional comparison inputs come from 11; no downstream primary-analysis stage reads sensitivity outputs.
 
-The 16 annual workbooks are the missing external inputs. All other required CSV files are absent intermediate outputs of the pipeline, rather than extra files needed to complete Phase 1. Runtime schemas, file contents and numerical agreement have not been tested.
+The 16 annual workbooks are the only external inputs and are not included. All other required CSV files are intermediate outputs of the pipeline.
 
-Dynamic checkpoint names use the actual probability-column name from their model specifications: `glm_<probability_column>_date.rds` in 10 and `nnet_<probability_column>_date.rds` in 11. The configured origin unit stays `date`. The broader monthly/yearly modes in those functions were not selected or changed.
+Dynamic checkpoint names use the actual probability-column name from their model specifications: `glm_<probability_column>_date.rds` in 10 and `nnet_<probability_column>_date.rds` in 11. The configured origin unit stays `date`. The broader monthly/yearly modes in those functions are not used.

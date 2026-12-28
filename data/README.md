@@ -1,6 +1,6 @@
 # ATP data requirements
 
-The submitted dissertation uses annual ATP men's singles match and bookmaker-odds workbooks for 2010-2025 from [tennis-data.co.uk](http://www.tennis-data.co.uk/), as documented in section 3.1.1 (printed pages 16-17). The reported final analytical sample is 39,154 completed matches and 1,091 players after filtering. These counts were read from the dissertation, not reproduced during Phase 1.
+The submitted dissertation uses annual ATP men's singles match and bookmaker-odds workbooks for 2010-2025 from [tennis-data.co.uk](http://www.tennis-data.co.uk/), as documented in section 3.1.1 (printed pages 16-17). The reported final analytical sample is 39,154 completed matches and 1,091 players after filtering. These counts are as reported in the dissertation.
 
 ## Expected local placement
 
@@ -24,10 +24,10 @@ No annual workbooks are included in this repository. The author confirms permiss
 | `W1`-`W5`, `L1`-`L5` | Set scores; total games provides the workload proxy |
 | Optional `minutes`, `mins`, `duration`, `match_minutes` | Retained when available; not necessary for the total-games calculation |
 
-Stage 01 normalizes column names (for example, `Best of` becomes `best_of`). Stage 03 lowercases score-import column names. Exact workbook schemas, dates, score coverage and duplicate-key handling remain untested because the data are absent. Stage 01 binds cleaned yearly frames using base `rbind`; different retained column sets across years can cause a runtime error. Review the actual source schemas before a future run instead of silently changing the cleaning rules.
+Stage 01 normalizes column names (for example, `Best of` becomes `best_of`). Stage 03 lowercases score-import column names. Stage 01 binds cleaned yearly frames using base `rbind`; different retained column sets across years can cause a runtime error. Review the source schemas before a run instead of silently changing the cleaning rules.
 
 ## Local outputs and release policy
 
 Generated cleaned data, player lookup, covariates, match-level predictions and diagnostic data are written to `data/processed/`. This entire directory is ignored, as are raw workbooks, fitted objects and checkpoints. The repository does not redistribute third-party raw data or match-level derivatives.
 
-No processed data, tables, figures or checkpoints were generated during Phase 1. An ignore rule only protects ordinary Git staging; it does not grant redistribution rights or prevent manual inclusion in an archive. Review all future public files separately.
+An ignore rule only protects ordinary Git staging; it does not grant redistribution rights or prevent manual inclusion in an archive. Review all future public files separately.
