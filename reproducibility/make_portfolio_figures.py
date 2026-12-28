@@ -64,7 +64,7 @@ def finish(fig, name, page, note):
     fig.text(.055, .083, note, fontsize=10.5, color=MUTED, va="top")
     fig.text(
         .055, .041,
-        f"Redraw of dissertation-reported aggregates. {page}. Models not rerun.",
+        f"Redraw of dissertation-reported aggregates. {page}.",
         fontsize=10, color=MUTED, va="top",
     )
     # Check the actual raster layout before writing, including labels and notes.

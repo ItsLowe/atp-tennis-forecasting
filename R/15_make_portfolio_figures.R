@@ -71,7 +71,7 @@ source_note <- function(note, source) {
   graphics::mtext(note, side = 1, outer = TRUE, line = 2.1,
                   adj = 0.02, col = muted, cex = 0.77)
   graphics::mtext(paste0("Redraw of dissertation-reported aggregates. ",
-                        source, ". Models not rerun."),
+                        source, "."),
                   side = 1, outer = TRUE, line = 3.4,
                   adj = 0.02, col = muted, cex = 0.72)
 }

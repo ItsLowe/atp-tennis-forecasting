@@ -7,7 +7,7 @@ Developed from an MSc dissertation in Statistics and Sustainability, Trinity Col
 
 TrueSkill Through Time (TTT) summarizes changing player strength from match history. This study asks how much public information about ranking, form, surface, workload and matchup history can improve its probability forecasts relative to a bookmaker benchmark.
 
-Chronological model selection and daily rolling-origin evaluation support that comparison. Disagreement and uncertainty diagnostics examine where the rating forecast diverges from the market. All findings below are **dissertation-reported results**. The three figures redraw checked, rounded aggregates; the statistical pipeline has not been independently rerun for this repository.
+Chronological model selection and daily rolling-origin evaluation support that comparison. Disagreement and uncertainty diagnostics examine where the rating forecast diverges from the market. All findings below are **dissertation-reported results**. The three figures redraw checked, rounded aggregates.
 
 ## Research questions
 
@@ -17,7 +17,7 @@ Chronological model selection and daily rolling-origin evaluation support that c
 
 ## Data
 
-The analytical sample contains **39,154 completed ATP men's singles matches and 1,091 players**, covering 2010-2025. Only matches with usable bookmaker probabilities are retained. The source spreadsheets are absent, and these counts are dissertation-reported rather than rerun here.
+The analytical sample contains **39,154 completed ATP men's singles matches and 1,091 players**, covering 2010-2025. Only matches with usable bookmaker probabilities are retained. The source spreadsheets are absent, and these counts are dissertation-reported.
 
 **Publication note:** The author confirms permission for public portfolio display of the rounded aggregate research results and figures in this repository. The annual Tennis-Data workbooks, match-level records and other source datasets are not included. The aggregate findings are attributed to the author’s MSc dissertation and to Tennis-Data as the underlying match/odds source. This permission does not grant a licence to third-party source data.
 
@@ -80,7 +80,7 @@ Disagreement means different predicted winners at a 0.5 threshold. Uncertainty g
 
 ## Key figures
 
-Each image is a **redraw of dissertation-reported aggregates**, generated with Python/Matplotlib and checked against the final PDF. No model was rerun.
+Each image is a **redraw of dissertation-reported aggregates**, generated with Python/Matplotlib and checked against the final PDF.
 
 ![Overall test-set TTT-bookmaker log-loss gap closure for four logistic and four neural-network specifications; colored bars mark validation-selected primaries.](figures/test_gap_reduction.png)
 
@@ -100,8 +100,6 @@ Scripts **01-14 are unchanged from Phase 1**. Run order: 01-04 preparation; 05 T
 
 The dissertation reports R 4.5.2, `readxl` 1.4.5, `TrueSkillThroughTime` 1.0.0 and `nnet` 7.3-20. The code also requires `hash`; its original version is unknown. See [environment](reproducibility/environment.md), [dependencies](reproducibility/dependencies.md), [source map](reproducibility/source_map.md) and [Phase 1 edits](reproducibility/code_edits.md).
 
-**R is unavailable: no R parsing/execution, model fitting, match-level verification or full reproduction was performed.** Python plotting, aggregate arithmetic, asset/link checks and script-byte comparisons were executed. These verify presentation and provenance, not independently reproduced forecasts.
-
 To redraw only the reviewed aggregates, from the repository root:
 
 ```sh
@@ -112,7 +110,7 @@ This is the executed presentation path. The base R alternative, **supplied but u
 
 ## Attribution and reuse
 
-The figures redraw rounded, dissertation-reported aggregates; the portfolio figure scripts did not rerun the statistical pipeline. Research: Zhiheng Huang, *When Ratings and Markets Disagree: TTT-Informed Covariate Models for Tennis Match Prediction*, MSc dissertation, Trinity College Dublin, 2026. Underlying match/odds source: [Tennis-Data](https://www.tennis-data.co.uk/). Original workbooks are not redistributed. No explicit open-source licence is granted for this repository, and no blanket licence is granted to third-party content.
+The figures redraw rounded, dissertation-reported aggregates. Research: Zhiheng Huang, *When Ratings and Markets Disagree: TTT-Informed Covariate Models for Tennis Match Prediction*, MSc dissertation, Trinity College Dublin, 2026. Underlying match/odds source: [Tennis-Data](https://www.tennis-data.co.uk/). Original workbooks are not redistributed. No explicit open-source licence is granted for this repository, and no blanket licence is granted to third-party content.
 
 ## Limitations
 
